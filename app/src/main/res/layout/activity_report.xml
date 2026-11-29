@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BÁO CÁO THỐNG KÊ HỆ THỐNG"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="#1B365D"
+            android:layout_gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <!-- TextView hiển thị Báo cáo 1: Tổng số sách, thêm trong tuần, thêm trong tháng -->
+        <TextView
+            android:id="@+id/tvBaoCaoTongQuan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#EEF4FA"
+            android:padding="10dp"
+            android:textSize="15sp"
+            android:textColor="#1E293B" />
+
+        <!-- TextView hiển thị Báo cáo 2: Danh sách sách đã bán và sách được quan tâm nhất -->
+        <TextView
+            android:id="@+id/tvBaoCaoBanVaQuanTam"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FEF3C7"
+            android:padding="10dp"
+            android:layout_marginTop="10dp"
+            android:textSize="15sp"
+            android:textColor="#1E293B" />
+
+        <!-- TextView hiển thị Báo cáo 3: Thống kê sách theo thể loại -->
+        <TextView
+            android:id="@+id/tvBaoCaoTheLoai"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#DCFCE7"
+            android:padding="10dp"
+            android:layout_marginTop="10dp"
+            android:textSize="15sp"
+            android:textColor="#1E293B" />
+
+        <Button
+            android:id="@+id/btnQuayLaiReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Quay lại trang chủ"
+            android:layout_marginTop="16dp" />
+
+    </LinearLayout>
+</ScrollView>

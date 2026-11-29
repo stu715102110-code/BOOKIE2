@@ -1,19 +1,244 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<!-- Bọc toàn bộ giao diện trong ScrollView để trên màn hình nhỏ vẫn cuộn xuống xem hết được các nút -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:padding="12dp">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- Dùng LinearLayout xếp dọc (vertical) đơn giản, dễ căn chỉnh từ trên xuống dưới -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="QUẢN LÝ SÁCH - BOOKIE"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1B365D"
+            android:layout_gravity="center"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Khu vực chụp ảnh Avatar và nhập Tên sách, Tác giả -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/imgAvatar"
+                    android:layout_width="85dp"
+                    android:layout_height="85dp"
+                    android:scaleType="centerCrop"
+                    android:background="#E2E8F0"
+                    android:src="@android:drawable/ic_menu_camera" />
+
+                <Button
+                    android:id="@+id/btnChupAnh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chụp Avatar"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="10dp">
+
+                <EditText
+                    android:id="@+id/etTenSach"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Tên sách (*)"
+                    android:inputType="text" />
+
+                <EditText
+                    android:id="@+id/etTacGia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Tên tác giả (*)"
+                    android:inputType="textPersonName" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Hàng nhập SĐT tác giả và nút Gọi điện trực tiếp -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etSdtTacGia"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="SĐT tác giả"
+                android:inputType="phone" />
+
+            <Button
+                android:id="@+id/btnGoiTacGia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gọi tác giả" />
+        </LinearLayout>
+
+        <!-- Hàng nhập Giá tiền và Ô chọn Ngày nhập (focusable="false" để bấm vào mở lịch chứ không hiện bàn phím) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etGiaTien"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Giá bán (VNĐ)"
+                android:inputType="numberDecimal" />
+
+            <EditText
+                android:id="@+id/etNgayNhap"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Chọn ngày nhập"
+                android:focusable="false"
+                android:clickable="true" />
+        </LinearLayout>
+
+        <!-- Hàng 2 Combobox (Spinner) chọn Thể loại sách và Trạng thái -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp">
+
+            <Spinner
+                android:id="@+id/spTheLoai"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1" />
+
+            <Spinner
+                android:id="@+id/spTrangThai"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Cụm 4 nút CRUD: Thêm, Sửa, Xoá, Làm mới -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnThem"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Thêm" />
+
+            <Button
+                android:id="@+id/btnSua"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Sửa" />
+
+            <Button
+                android:id="@+id/btnXoa"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Xoá" />
+
+            <Button
+                android:id="@+id/btnLamMoi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Mới" />
+        </LinearLayout>
+
+        <!-- Cụm 4 nút chức năng nâng cao: Lịch sử, Báo cáo, Export CSV, Import CSV -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnLichSu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Lịch sử"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnBaoCao"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Báo cáo"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnExport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Export"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnImport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Import"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Thanh tìm kiếm sách theo tên hoặc tác giả -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp">
+
+            <EditText
+                android:id="@+id/etTimKiem"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Nhập tên sách hoặc tác giả để tìm..." />
+
+            <Button
+                android:id="@+id/btnTimKiem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tìm" />
+        </LinearLayout>
+
+        <!-- Danh sách sách hiển thị qua ListView; cố định chiều cao 340dp để không xung đột cuộn với ScrollView -->
+        <ListView
+            android:id="@+id/lvSach"
+            android:layout_width="match_parent"
+            android:layout_height="340dp"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+</ScrollView>

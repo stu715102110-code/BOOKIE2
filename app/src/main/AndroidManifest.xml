@@ -1,25 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Thẻ gốc khai báo toàn bộ cấu hình của ứng dụng Android, bắt buộc phải có ở mọi file Manifest -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    package="com.example.bookie">
 
+    <!-- Khai báo phần cứng Camera; required="false" để máy không có camera vẫn cài đặt được file APK -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Xin quyền CAMERA để gọi ứng dụng máy ảnh chụp hình bìa/avatar sách -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Thẻ application chứa giao diện chung và danh sách tất cả các màn hình (Activity) -->
     <application
         android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="BOOKIE - Quản Lý Sách"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.BOOKIE">
+        android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
+
+        <!-- Khai báo màn hình chính MainActivity; exported="true" bắt buộc phải có từ Android 12 trở lên -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
+            <!-- intent-filter đánh dấu MainActivity là màn hình đầu tiên mở lên khi bấm vào icon app -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
 
+        <!-- Khai báo màn hình Lịch sử hệ thống; không dùng intent-filter vì chỉ mở từ MainActivity -->
+        <activity android:name=".HistoryActivity" />
+
+        <!-- Khai báo màn hình Thống kê báo cáo; bắt buộc khai báo ở đây để tránh lỗi ActivityNotFoundException -->
+        <activity android:name=".ReportActivity" />
+
+    </application>
 </manifest>
