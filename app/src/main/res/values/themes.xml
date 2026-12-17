@@ -1,9 +1,93 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.BOOKIE" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme chung: Material 3 sáng, không ActionBar (mỗi màn hình tự đặt MaterialToolbar) -->
+    <style name="Theme.BOOKIE" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/mau_chinh</item>
+        <item name="colorOnPrimary">@color/trang</item>
+        <item name="colorPrimaryContainer">@color/mau_chinh_nhat</item>
+        <item name="colorOnPrimaryContainer">@color/mau_dam</item>
+        <item name="colorSecondary">@color/mau_dam</item>
+        <item name="colorOnSecondary">@color/trang</item>
+        <item name="colorSecondaryContainer">@color/nen_nhat</item>
+        <item name="colorOnSecondaryContainer">@color/mau_dam</item>
+        <item name="android:colorBackground">@color/nen</item>
+        <item name="colorSurface">@color/the</item>
+        <item name="colorOnSurface">@color/chu</item>
+        <item name="colorOnSurfaceVariant">@color/chu_phu</item>
+        <item name="colorOutline">@color/vien</item>
+        <item name="colorError">@color/do_dam</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="textInputStyle">@style/O.Nhap</item>
     </style>
 
-    <style name="Theme.BOOKIE" parent="Base.Theme.BOOKIE" />
+    <!-- Ô nhập có viền bo góc -->
+    <style name="O.Nhap" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">@color/mau_chinh</item>
+        <item name="boxBackgroundColor">@color/the</item>
+    </style>
+
+    <!-- Thẻ trắng bo góc, viền hồng nhạt -->
+    <style name="The" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardBackgroundColor">@color/the</item>
+        <item name="strokeColor">@color/vien</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Nút chính và nút viền -->
+    <style name="Nut.Chinh" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Nut.Vien" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="strokeColor">@color/mau_chinh_nhat</item>
+    </style>
+
+    <!-- Chữ -->
+    <!-- Ảnh đại diện tròn (ShapeableImageView): bo góc 50% -->
+    <style name="HinhTron">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="Chu" />
+    <style name="Chu.TieuDeMuc">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/chu</item>
+    </style>
+    <style name="Chu.Phu">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/chu_phu</item>
+    </style>
+
+    <!-- Chữ của 1 tab trên trang chủ (Tất cả / Xem nhiều nhất / Đã bán / Sắp hết), giống bản anh trợ giảng.
+         Tab đang chọn được tô đỏ đô và in đậm bằng code -->
+    <style name="TabChu">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/chu_phu</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- Thanh tiêu đề màu đỏ đô, chữ và nút trắng -->
+    <style name="ThanhTieuDe" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/mau_dam</item>
+        <item name="titleTextColor">@color/trang</item>
+        <item name="subtitleTextColor">@color/mau_chinh_nhat</item>
+        <item name="android:theme">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
+        <item name="popupTheme">@style/ThemeOverlay.Material3.Light</item>
+    </style>
 </resources>

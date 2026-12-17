@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền RadioButton dạng chip: đang chọn thì tô màu, chưa chọn thì chỉ có viền -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/nen_vien_tron_chon" android:state_checked="true" />
+    <item android:drawable="@drawable/nen_vien_tron" />
+</selector>

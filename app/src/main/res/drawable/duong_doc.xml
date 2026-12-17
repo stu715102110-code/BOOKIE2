@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Đường kẻ dọc mảnh giữa 3 ô của thẻ "Tình hình nhanh" -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <size android:width="1dp" />
+    <solid android:color="#F3E5EA" />
+</shape>

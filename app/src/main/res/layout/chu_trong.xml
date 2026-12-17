@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dòng chữ hiện khi danh sách trống -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/txtTrong"
+    style="@style/Chu.Phu"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:padding="32dp"
+    android:textSize="14sp" />
