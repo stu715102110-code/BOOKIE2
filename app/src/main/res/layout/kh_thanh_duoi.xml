@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thanh điều hướng dưới của khách hàng: Trang chủ, Giảm giá, Giỏ hàng, Yêu thích, Tài khoản (ThanhDuoi.java). Tab Giảm giá lấy theo bản anh trợ giảng -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/nen_thanh_duoi"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/tabTrangChu"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/icTrangChu"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Trang chủ"
+            android:src="@drawable/ic_trang_chu"
+            app:tint="@color/chu_phu" />
+
+        <TextView
+            android:id="@+id/chuTrangChu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Trang chủ"
+            android:textColor="@color/chu_phu"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabGiamGia"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/icGiamGia"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Giảm giá"
+            android:src="@drawable/ic_khuyen_mai"
+            app:tint="@color/chu_phu" />
+
+        <TextView
+            android:id="@+id/chuGiamGia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Giảm giá"
+            android:textColor="@color/chu_phu"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Giỏ hàng (mới): khách thêm sách từ Chi tiết sách, vào đây tích chọn rồi đặt giữ sách -->
+    <LinearLayout
+        android:id="@+id/tabGioHang"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/icGioHang"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Giỏ hàng"
+            android:src="@drawable/ic_gio_hang"
+            app:tint="@color/chu_phu" />
+
+        <TextView
+            android:id="@+id/chuGioHang"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Giỏ hàng"
+            android:textColor="@color/chu_phu"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabYeuThich"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/icYeuThich"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Yêu thích"
+            android:src="@drawable/ic_tim_vien"
+            app:tint="@color/chu_phu" />
+
+        <TextView
+            android:id="@+id/chuYeuThich"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Yêu thích"
+            android:textColor="@color/chu_phu"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabTaiKhoan"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/icTaiKhoan"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Tài khoản"
+            android:src="@drawable/ic_nguoi"
+            app:tint="@color/chu_phu" />
+
+        <TextView
+            android:id="@+id/chuTaiKhoan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Tài khoản"
+            android:textColor="@color/chu_phu"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>
