@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #21 Yêu thích (Hiền) + #22 Lịch sử xem (Duyên), gộp thành 2 tab con giống bản anh trợ giảng -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mau_dam"
+    android:orientation="vertical">
+
+    <!-- ==================== 1. ĐẦU TRANG ==================== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="10dp"
+            android:gravity="center_vertical"
+            android:text="Yêu thích &amp; Lịch sử xem"
+            android:textColor="@color/trang"
+            android:textSize="22sp"
+            app:drawableStartCompat="@drawable/ic_tim"
+            app:drawableTint="@color/trang"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtDem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/mau_chinh_nhat"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/nen_noi_dung_bo_tren"
+        android:orientation="vertical">
+
+        <!-- ==================== 2. HAI TAB CON: ĐÃ THÍCH | LỊCH SỬ XEM ==================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:id="@+id/tabDaThich"
+                style="@style/TabChu"
+                android:text="Đã thích" />
+
+            <TextView
+                android:id="@+id/tabDaXem"
+                style="@style/TabChu"
+                android:text="Lịch sử xem" />
+
+            <TextView
+                android:id="@+id/tabTopThich"
+                style="@style/TabChu"
+                android:text="Top thích" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnXoaDaXem"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Xóa lịch sử"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- ==================== 3. LƯỚI SÁCH CỦA TAB ĐANG CHỌN ==================== -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <GridView
+                android:id="@+id/gvSach"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:horizontalSpacing="12dp"
+                android:numColumns="2"
+                android:paddingStart="16dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="16dp"
+                android:stretchMode="columnWidth"
+                android:verticalSpacing="12dp" />
+
+            <!-- Tab "Top thích": biểu đồ thanh ngang những sách được nhiều khách thả tim nhất (ẩn lưới sách) -->
+            <ScrollView
+                android:id="@+id/svTopThich"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/lnTopThich"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="16dp" />
+            </ScrollView>
+
+            <include layout="@layout/chu_trong" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- ==================== 4. THANH DƯỚI CỦA KHÁCH ==================== -->
+    <include layout="@layout/kh_thanh_duoi" />
+</LinearLayout>
