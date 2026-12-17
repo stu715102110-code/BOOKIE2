@@ -35,3 +35,4 @@ public class HistoryActivity extends AppCompatActivity {
         });
     }
 }
+// ví dụ anh thêm một dòng chú thích ở đây để xem cách nó chạy nhé ^^

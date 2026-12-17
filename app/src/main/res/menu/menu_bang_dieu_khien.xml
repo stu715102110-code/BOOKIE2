@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu 3 chấm của chủ cửa hàng (giống bản anh trợ giảng). Báo cáo và Lịch sử đã chuyển xuống thanh dưới,
+     tìm kiếm đã chuyển thành ô tìm trên đầu trang -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/mnBanSach" android:title="Bán sách tại quầy" app:showAsAction="never" />
+    <item android:id="@+id/mnNhapHang" android:title="Nhập hàng từ nhà cung cấp" app:showAsAction="never" />
+    <item android:id="@+id/mnKhuyenMai" android:title="Đặt khuyến mãi" app:showAsAction="never" />
+    <item android:id="@+id/mnEmail" android:title="Gửi email khuyến mãi" app:showAsAction="never" />
+    <item android:id="@+id/mnCuaHang" android:title="Thiết lập cửa hàng" app:showAsAction="never" />
+    <item android:id="@+id/mnNhapCsv" android:title="Nhập sách từ file (CSV)" app:showAsAction="never" />
+    <item android:id="@+id/mnXuatCsv" android:title="Xuất danh sách ra file (CSV)" app:showAsAction="never" />
+    <item android:id="@+id/mnDoiMatKhau" android:title="Đổi mật khẩu" app:showAsAction="never" />
+    <item android:id="@+id/mnHuongDan" android:title="Hướng dẫn sử dụng" app:showAsAction="never" />
+    <item android:id="@+id/mnGioiThieu" android:title="Giới thiệu" app:showAsAction="never" />
+    <item android:id="@+id/mnDangXuat" android:title="Đăng xuất" app:showAsAction="never" />
+</menu>

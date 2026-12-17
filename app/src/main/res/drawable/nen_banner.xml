@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền banner "Sách mới tháng ..." ở trang chủ chủ cửa hàng (giống bản anh trợ giảng) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@color/mau_dam_hon"/><corners android:radius="20dp"/></shape>

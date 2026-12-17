@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ô tìm kiếm bo tròn hai đầu, nền trắng (giống bản anh trợ giảng) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="@color/the"/><corners android:radius="28dp"/></shape>

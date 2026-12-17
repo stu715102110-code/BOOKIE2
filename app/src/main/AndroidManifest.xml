@@ -1,38 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Thẻ gốc khai báo toàn bộ cấu hình của ứng dụng Android, bắt buộc phải có ở mọi file Manifest -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.bookie">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Khai báo phần cứng Camera; required="false" để máy không có camera vẫn cài đặt được file APK -->
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <!-- Xin quyền CAMERA để gọi ứng dụng máy ảnh chụp hình bìa/avatar sách -->
+    <!-- Chụp ảnh bìa sách (#16). Máy không có camera vẫn cài được app -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 
-    <!-- Thẻ application chứa giao diện chung và danh sách tất cả các màn hình (Activity) -->
+    <!-- Android 11 trở lên: khai báo trước app nào sẽ được gọi, để kiểm tra có app gửi email / gọi điện hay không
+         (lấy theo bản anh trợ giảng). Dùng ở LienHe.java: email khuyến mãi (#23), gọi tác giả (#19) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="BOOKIE - Quản Lý Sách"
+        android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
+        android:theme="@style/Theme.BOOKIE">
 
-        <!-- Khai báo màn hình chính MainActivity; exported="true" bắt buộc phải có từ Android 12 trở lên -->
+        <!-- #16 (Linh) FileProvider: cho app máy ảnh ghi ảnh chụp vào file của BOOKIE (slide Chương 5) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Gói taikhoan (Ly) -->
         <activity
-            android:name=".MainActivity"
+            android:name=".taikhoan.DangNhapActivity"
             android:exported="true">
-            <!-- intent-filter đánh dấu MainActivity là màn hình đầu tiên mở lên khi bấm vào icon app -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".taikhoan.DangKyActivity" />
+        <activity android:name=".taikhoan.QuenMatKhauActivity" />
+        <activity android:name=".taikhoan.DoiMatKhauActivity" />
+        <activity android:name=".taikhoan.TaiKhoanActivity" />
+        <activity android:name=".taikhoan.HuongDanActivity" />
 
-        <!-- Khai báo màn hình Lịch sử hệ thống; không dùng intent-filter vì chỉ mở từ MainActivity -->
-        <activity android:name=".HistoryActivity" />
+        <!-- Gói quanly (Lâm) -->
+        <activity android:name=".quanly.BangDieuKhienActivity" />
+        <activity android:name=".quanly.BanSachActivity" />
+        <activity android:name=".quanly.BaoCaoActivity" />
+        <activity android:name=".quanly.NhapHangActivity" />
 
-        <!-- Khai báo màn hình Thống kê báo cáo; bắt buộc khai báo ở đây để tránh lỗi ActivityNotFoundException -->
-        <activity android:name=".ReportActivity" />
+        <!-- Gói sach (Linh) -->
+        <activity android:name=".sach.FormSachActivity" />
 
+        <!-- Gói khachhang (Hiền) -->
+        <activity android:name=".khachhang.TrangChuActivity" android:windowSoftInputMode="adjustNothing" />
+        <activity android:name=".khachhang.GiamGiaActivity" />
+        <activity android:name=".khachhang.ChiTietSachActivity" />
+        <activity android:name=".khachhang.YeuThichActivity" />
+        <activity android:name=".khachhang.EmailKhuyenMaiActivity" />
+
+        <!-- Gói hethong (Duyên) -->
+        <activity android:name=".hethong.KhuyenMaiActivity" />
+        <activity android:name=".hethong.DaXemActivity" />
+        <activity android:name=".hethong.LichSuActivity" />
+        <activity android:name=".quanly.GiuDonActivity" />
+        <activity android:name=".khachhang.GioHangActivity" />
+        <activity android:name=".hethong.CuaHangActivity" />
     </application>
 </manifest>

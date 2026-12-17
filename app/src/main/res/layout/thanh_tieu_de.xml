@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thanh tiêu đề dùng chung (include vào đầu mỗi màn hình) -->
+<com.google.android.material.appbar.MaterialToolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/thanhTieuDe"
+    style="@style/ThanhTieuDe"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize" />

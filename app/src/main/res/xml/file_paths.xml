@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #16 (Linh) Cấu hình đường dẫn lưu ảnh chụp cho FileProvider (slide Chương 5 - Xử lý sự kiện chụp ảnh).
+     Ảnh chụp tạm nằm trong thư mục riêng của app: files/anh_chup/ -->
+<paths>
+    <files-path name="anh_chup" path="anh_chup/" />
+</paths>

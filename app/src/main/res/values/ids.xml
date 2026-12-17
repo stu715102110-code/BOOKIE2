@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Id cho các mục menu tạo bằng code (không có file menu XML) -->
+<resources>
+    <item name="mnXoaSach" type="id" />   <!-- nút Xóa trên thanh tiêu đề Chi tiết sách -->
+</resources>

@@ -1,5 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Bộ màu chung của BOOKIE. Lấy theo bản của anh trợ giảng: đỏ đô #A31D45, nền xám rất nhạt, chữ xám đậm.
+     Mọi layout chỉ dùng tên màu ở đây, muốn đổi màu cả app thì chỉ sửa file này. -->
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- ==================== 1. MÀU THƯƠNG HIỆU (ĐỎ ĐÔ) ==================== -->
+    <color name="mau_chinh">#A31D45</color>        <!-- đỏ đô: nút chính, giá tiền, tab đang chọn -->
+    <color name="mau_chinh_nhat">#F9DDE5</color>   <!-- hồng rất nhạt: nền chip, vùng nhấn -->
+    <color name="mau_dam">#A31D45</color>          <!-- đầu trang và thanh tiêu đề (giống header bản anh) -->
+    <color name="mau_dam_hon">#881337</color>      <!-- đỏ sẫm: banner "Sách mới tháng ..." và avatar -->
+
+    <!-- ==================== 2. NỀN, CHỮ, VIỀN ==================== -->
+    <color name="nen">#F5F5F7</color>
+    <color name="nen_nhat">#FCEEF2</color>
+    <color name="the">#FFFFFF</color>
+    <color name="chu">#1F2937</color>
+    <color name="chu_phu">#6B7280</color>
+    <color name="vien">#E5E7EB</color>
+    <color name="trang">#FFFFFF</color>
+
+    <!-- ==================== 3. MÀU TRẠNG THÁI ==================== -->
+    <color name="xanh">#1E8E3E</color>
+    <color name="xanh_nhat">#E6F4EA</color>
+    <color name="cam">#B5651D</color>
+    <color name="cam_nhat">#FFF1C9</color>
+    <color name="do_dam">#D63939</color>
+    <color name="do_nhat">#FDE2E2</color>
+    <color name="xam_nhat">#EEEEF1</color>
+
+    <!-- ==================== 4. 5 MÀU BÌA SÁCH KHI CHƯA CÓ ẢNH (nền / chữ) ==================== -->
+    <color name="bia_1">#E5A9B8</color>  <color name="bia_chu_1">#4A1527</color>
+    <color name="bia_2">#B4E3C6</color>  <color name="bia_chu_2">#1F4D33</color>
+    <color name="bia_3">#F8CDE3</color>  <color name="bia_chu_3">#6B1D45</color>
+    <color name="bia_4">#C9B6E4</color>  <color name="bia_chu_4">#3B2563</color>
+    <color name="bia_5">#A9D1E5</color>  <color name="bia_chu_5">#1D4560</color>
+
+    <!-- ==================== 5. NỀN BIỂU TƯỢNG Ở CÁC Ô NHỎ ==================== -->
+    <color name="o_hong">#FDE4EE</color>
+    <color name="o_tim">#EEE5FA</color>
+    <color name="o_xanh_duong">#E1EEFB</color>
+    <color name="o_cam">#FFF0E0</color>
+    <color name="o_xanh_la">#E2F4E8</color>
+    <color name="o_ngoc">#DFF4F2</color>
+    <color name="mau_xanh_duong">#1D4ED8</color>
 </resources>
