@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Context Menu: nhấn giữ một sách trong danh sách -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nkXem" android:title="Xem chi tiết" />
+    <item android:id="@+id/nkSua" android:title="Sửa sách" />
+    <item android:id="@+id/nkBan" android:title="Bán sách này" />
+    <item android:id="@+id/nkXoa" android:title="Xóa sách" />
+</menu>

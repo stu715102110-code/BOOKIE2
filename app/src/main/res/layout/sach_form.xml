@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #14 Thêm, sửa, xóa sách (Linh); ảnh bìa camera/thư viện là #16, DatePicker, Spinner, kiểm tra dữ liệu -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mau_dam"
+    android:orientation="vertical">
+
+    <include layout="@layout/thanh_tieu_de" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/nen">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <include
+                    layout="@layout/bia_sach"
+                    android:layout_width="104dp"
+                    android:layout_height="144dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ảnh bìa"
+                        android:textColor="@color/chu"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        style="@style/Chu.Phu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chưa có ảnh thì dùng bìa màu"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChupAnh"
+                        style="@style/Nut.Vien"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Chụp ảnh"
+                        app:icon="@drawable/ic_may_anh" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChonAnh"
+                        style="@style/Nut.Vien"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Chọn từ thư viện"
+                        app:icon="@drawable/ic_anh" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/oTenSach"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Tên sách"
+                app:startIconDrawable="@drawable/ic_sach">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtTenSach"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapSentences"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/oTacGia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Tác giả"
+                app:startIconDrawable="@drawable/ic_nguoi">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtTacGia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/oSdtTacGia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="SĐT tác giả (10 số)"
+                app:startIconDrawable="@drawable/ic_dien_thoai">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtSdtTacGia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:digits="0123456789"
+                    android:inputType="phone"
+                    android:maxLines="1"
+                    android:maxLength="10" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                style="@style/Chu.Phu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="4dp"
+                android:text="Thể loại" />
+
+            <Spinner
+                android:id="@+id/spnTheLoai"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/nen_o_tim"
+                android:paddingStart="8dp"
+                android:spinnerMode="dropdown" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/oNgayNhap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Ngày nhập"
+                app:startIconDrawable="@drawable/ic_lich">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtNgayNhap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Nhà cung cấp duy nhất của sách (Thêm và Sửa). Khi Thêm, số lượng ban đầu ghi thành 1 phiếu nhập từ nhà cung cấp này,
+                 để tồn kho luôn khớp với tổng đã nhập - đã bán. Sửa sách thì không đổi tồn ở đây, mà qua Nhập hàng / Bán sách -->
+            <LinearLayout
+                android:id="@+id/khungNhaCungCap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Chu.Phu"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="4dp"
+                    android:text="Nhà cung cấp (mỗi sách 1 nhà cung cấp)" />
+
+                <Spinner
+                    android:id="@+id/spnNhaCungCap"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/nen_o_tim"
+                    android:paddingStart="8dp"
+                    android:spinnerMode="dropdown" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/oGiaTien"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1.4"
+                    android:hint="Giá gốc (đ)"
+                    app:suffixText="đ">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtGiaTien"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/oSoLuongTon"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_weight="1"
+                    android:hint="Số lượng tồn">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtSoLuongTon"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <!-- Giá nhập (giá vốn) mỗi cuốn: để Báo cáo tính lãi lỗ. Nhập hàng từ nhà cung cấp cũng tự cập nhật ô này -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/oGiaNhap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Giá nhập (đ)"
+                app:helperText="Giá cửa hàng mua vào từ nhà cung cấp"
+                app:suffixText="đ">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtGiaNhap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Giảm giá (%) và dòng "Giá bán thực tế" tính ngay khi gõ (lấy theo bản anh trợ giảng).
+                 Chủ cửa hàng vẫn có thể đặt giảm giá hàng loạt ở màn hình Khuyến mãi (#18) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/oGiamGia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Giảm giá (0 - 90)"
+                app:suffixText="%">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtGiamGia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:maxLength="2"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/txtGiaThucTe"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/mau_chinh"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- Giới thiệu sách (giao diện mới): hiện ở Chi tiết sách -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Giới thiệu sách (tóm tắt nội dung, điểm nổi bật)"
+                app:counterEnabled="true"
+                app:counterMaxLength="600">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtMoTa"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="600"
+                    android:minLines="3" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Trạng thái chỉ hiện khi Sửa sách (để Ngừng bán). Thêm sách: mặc định Đang bán, không cần chọn -->
+            <TextView
+                android:id="@+id/chuTrangThai"
+                style="@style/Chu.Phu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="4dp"
+                android:text="Trạng thái" />
+
+            <Spinner
+                android:id="@+id/spnTrangThai"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/nen_o_tim"
+                android:paddingStart="8dp"
+                android:spinnerMode="dropdown" />
+
+            <!-- Lịch sử nhập của sách này (chỉ khi Sửa sách, chỉ xem): mỗi lần nhập từ nhà cung cấp nào, bao nhiêu cuốn -->
+            <LinearLayout
+                android:id="@+id/khungLichSuNhap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/nen_o_vuong"
+                android:backgroundTint="@color/trang"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LỊCH SỬ NHẬP CỦA SÁCH NÀY"
+                    android:textColor="@color/mau_dam_hon"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtLichSuNhap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingMultiplier="1.35"
+                    android:textColor="@color/chu"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Nhập thêm (kể cả từ nhà cung cấp khác) ở màn Nhập hàng"
+                    android:textColor="@color/chu_phu"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnXoa"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Xóa sách này"
+                android:textColor="@color/do_dam"
+                android:visibility="gone"
+                app:icon="@drawable/ic_xoa"
+                app:iconTint="@color/do_dam" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Thanh lưu cố định ở đáy, nằm ngoài ScrollView: bàn phím bật lên thì thanh này được đẩy lên ngay trên bàn phím
+         (ManHinhCoBan chừa khoảng trống bàn phím cho view con cuối cùng), nên lúc nào cũng thấy nút Lưu -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/the"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="10dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLuu"
+            style="@style/Nut.Chinh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lưu sách" />
+    </LinearLayout>
+</LinearLayout>

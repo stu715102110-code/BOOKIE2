@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bìa sách: có ảnh thì hiện ảnh, chưa có thì nền màu + tên sách (xem chung/BiaSach.java) -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bia"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
+
+    <TextView
+        android:id="@+id/chuBia"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="bottom|start"
+        android:maxLines="5"
+        android:padding="8dp"
+        android:textStyle="bold"
+        app:autoSizeMaxTextSize="14sp"
+        app:autoSizeMinTextSize="7sp"
+        app:autoSizeStepGranularity="1sp"
+        app:autoSizeTextType="uniform" />
+
+    <ImageView
+        android:id="@+id/anhBia"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="Ảnh bìa sách"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+</com.google.android.material.card.MaterialCardView>
