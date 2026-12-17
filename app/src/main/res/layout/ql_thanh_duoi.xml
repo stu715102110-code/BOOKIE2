@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thanh điều hướng dưới của chủ cửa hàng (giống bản anh trợ giảng): Trang chủ, Báo cáo, Lịch sử.
+     Phụ trách: Duyên (trước đây của Lâm). Code: quanly/ThanhDuoiChu.java -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/nen_thanh_duoi"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:id="@+id/tabChuTrangChu"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/icChuTrangChu"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Trang chủ"
+            android:src="@drawable/ic_trang_chu"
+            app:tint="@color/chu_phu" />
+
+        <TextView
+            android:id="@+id/chuChuTrangChu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Trang chủ"
+            android:textColor="@color/chu_phu"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabChuBaoCao"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/icChuBaoCao"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Báo cáo"
+            android:src="@drawable/ic_bao_cao"
+            app:tint="@color/chu_phu" />
+
+        <TextView
+            android:id="@+id/chuChuBaoCao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Báo cáo"
+            android:textColor="@color/chu_phu"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/tabChuLichSu"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/icChuLichSu"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Lịch sử"
+            android:src="@drawable/ic_lich_su"
+            app:tint="@color/chu_phu" />
+
+        <TextView
+            android:id="@+id/chuChuLichSu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Lịch sử"
+            android:textColor="@color/chu_phu"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

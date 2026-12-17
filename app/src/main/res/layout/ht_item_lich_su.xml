@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #25 (Duyên) Một dòng lịch sử: biểu tượng theo loại thao tác, "Ai đã làm gì", thời điểm.
+     Dùng ConstraintLayout (slide Tuần 2): mỗi view có ít nhất 1 ràng buộc ngang và 1 ràng buộc dọc -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="10dp">
+
+    <FrameLayout
+        android:id="@+id/nenIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/nen_tron"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            app:tint="@color/mau_dam" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/txtNoiDung"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:textColor="@color/chu"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/nenIcon"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtThoiGian"
+        style="@style/Chu.Phu"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="@id/txtNoiDung"
+        app:layout_constraintStart_toStartOf="@id/txtNoiDung"
+        app:layout_constraintTop_toBottomOf="@id/txtNoiDung" />
+</androidx.constraintlayout.widget.ConstraintLayout>
