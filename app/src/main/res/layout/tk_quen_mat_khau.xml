@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #13 Quên mật khẩu (Ly): bước 1 gửi mã xác nhận qua email, bước 2 nhập mã và tự đặt mật khẩu mới -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mau_dam"
+    android:orientation="vertical">
+
+    <include layout="@layout/thanh_tieu_de" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/nen"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- ==================== BƯỚC 1: NHẬP TÊN ĐĂNG NHẬP HOẶC EMAIL ==================== -->
+            <TextView
+                style="@style/Chu.TieuDeMuc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bước 1. Nhận mã xác nhận"
+                android:textSize="16sp" />
+
+            <TextView
+                style="@style/Chu.Phu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Nhập tên đăng nhập hoặc email. BOOKIE sẽ soạn sẵn email chứa mã xác nhận 6 số gửi tới địa chỉ bạn đã đăng ký. Mã chỉ dùng được trong 10 phút. Mật khẩu cũ vẫn dùng được cho tới khi bạn đặt mật khẩu mới."
+                android:textSize="14sp" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/oTenDangNhap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Tên đăng nhập hoặc email"
+                app:startIconDrawable="@drawable/ic_nguoi">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtTenDangNhap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGui"
+                style="@style/Nut.Chinh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Gửi mã xác nhận"
+                app:icon="@drawable/ic_email" />
+
+            <!-- ==================== BƯỚC 2: NHẬP MÃ VÀ ĐẶT MẬT KHẨU MỚI (ẩn cho tới khi đã gửi mã) ==================== -->
+            <LinearLayout
+                android:id="@+id/lnBuoc2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Chu.TieuDeMuc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bước 2. Nhập mã và đặt mật khẩu mới"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/txtDaGui"
+                    style="@style/Chu.Phu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/oMa"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Mã xác nhận (6 số)"
+                    app:startIconDrawable="@drawable/ic_email">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtMa"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLength="6"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/oMatKhauMoi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Mật khẩu mới (ít nhất 6 ký tự)"
+                    app:endIconMode="password_toggle"
+                    app:startIconDrawable="@drawable/ic_khoa">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/oNhapLai"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Nhập lại mật khẩu mới"
+                    app:endIconMode="password_toggle"
+                    app:startIconDrawable="@drawable/ic_khoa">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDatLai"
+                    style="@style/Nut.Chinh"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Đặt mật khẩu mới" />
+
+                <TextView
+                    style="@style/Chu.Phu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Không thấy email? Hãy xem cả mục Thư rác (Spam). Nếu thư nằm ở đó, bấm &quot;Không phải thư rác&quot; để lần sau thư vào Hộp thư đến. Bấm Gửi mã xác nhận lần nữa để nhận mã mới (mã cũ sẽ hết dùng được)."
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
