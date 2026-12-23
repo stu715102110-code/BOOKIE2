@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #25 Lịch sử hệ thống (Duyên): ô tìm, lọc thời gian (Hôm nay / 7 ngày / 30 ngày), lọc loại thao tác kèm số lượng -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mau_dam"
+    android:orientation="vertical">
+
+    <include layout="@layout/thanh_tieu_de" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/nen"
+        android:orientation="vertical">
+
+        <!-- Ô tìm: tên sách, người thực hiện -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/nen_o_tim"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingEnd="6dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_tim_kiem"
+                app:tint="@color/chu_phu" />
+
+            <EditText
+                android:id="@+id/edtTim"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Tìm tên sách, người thực hiện..."
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="@color/chu"
+                android:textColorHint="@color/chu_phu"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Lọc thời gian: tối đa 30 ngày gần nhất -->
+        <LinearLayout
+            android:id="@+id/lnThoiGian"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp" />
+
+        <!-- Lọc loại thao tác: chỉ hiện loại đang có, kèm số lượng -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/lnLoai"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp" />
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/txtDem"
+            style="@style/Chu.Phu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="4dp"
+            android:textSize="13sp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ListView
+                android:id="@+id/lvDanhSach"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:divider="@null"
+                android:paddingTop="4dp"
+                android:paddingBottom="12dp" />
+
+            <include layout="@layout/chu_trong" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Thanh dưới của chủ cửa hàng: Trang chủ | Báo cáo | Lịch sử (giống bản anh trợ giảng) -->
+    <include layout="@layout/ql_thanh_duoi" />
+</LinearLayout>
